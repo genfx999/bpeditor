@@ -57,9 +57,12 @@
     .secondary:hover { border-color: var(--accent); color: var(--ink); }
     .store-status { display: flex; align-items: baseline; gap: .55rem; margin: 1.15rem 0 0; color: var(--muted); font-size: .92rem; }
     .store-status::before { content: ""; flex: 0 0 .47rem; height: .47rem; border-radius: 50%; background: #71c798; }
-    .hero-shot { margin: 0; overflow: hidden; background: var(--panel); border: 1px solid #405367; border-radius: .72rem; box-shadow: 0 1rem 3.4rem #0007; }
-    .hero-shot img { display: block; width: 100%; height: auto; }
-    .hero-shot figcaption { padding: .55rem .9rem; color: var(--muted); border-top: 1px solid var(--line); font-size: .82rem; }
+    .viewport-shot { margin: 0; overflow: hidden; background: var(--panel); border: 1px solid #405367; border-radius: .72rem; }
+    .viewport-shot img, .viewport-shot a { display: block; width: 100%; }
+    .viewport-shot img { height: auto; }
+    .viewport-shot a:focus-visible { outline-offset: -.25rem; }
+    .viewport-shot figcaption { padding: .55rem .9rem; color: var(--muted); border-top: 1px solid var(--line); font-size: .82rem; }
+    .hero-shot { box-shadow: 0 1rem 3.4rem #0007; }
 
     .features { padding-block: clamp(2.65rem, 5.5vw, 4.6rem); }
     .section-title { margin: 0 0 1.15rem; font-size: clamp(2rem, 4vw, 2.85rem); letter-spacing: -.045em; }
@@ -78,6 +81,7 @@
     .guide-nav a { display: block; padding: .33rem .55rem; border-radius: .28rem; color: var(--ink); text-decoration: none; }
     .guide-nav a:hover { background: var(--raised); color: var(--bright); }
     .guide-content { min-width: 0; max-width: 54rem; }
+    .guide-content .viewport-shot { margin-block: 1.2rem 1.35rem; }
     .guide-content section + section { margin-top: 2.25rem; padding-top: 1.85rem; border-top: 1px solid var(--line); }
     .guide-content h3 { margin: 0 0 .85rem; font-size: clamp(1.45rem, 3vw, 2.05rem); letter-spacing: -.035em; }
     .guide-content ul, .guide-content ol { padding-inline-start: 1.5rem; }
@@ -145,7 +149,7 @@
         </div>
         <p class="store-status">Unity Asset Store release in preparation</p>
       </div>
-      <figure class="hero-shot">
+      <figure class="viewport-shot hero-shot">
         <img src="Documentation-Courtyard-PBR.jpg" width="1200" height="800" fetchpriority="high" alt="The BP Editor viewport showing a limestone courtyard with slate paving, terracotta coping, a cylindrical tower, and the cyan placement cursor">
         <figcaption>Built in BP Editor and captured from its viewport.</figcaption>
       </figure>
@@ -244,6 +248,12 @@
               <dt>Cylindrical</dt>
               <dd>A grid arranged around a vertical axis for towers, rings, and curved walls. The axes represent angle, height, and radius. Choose <strong>Cylindrical</strong> under <strong>Coordinate space</strong> on a new layer. Set the inner radius, angular segments and sweep, radial cell depth, and vertical cell height. A full 360° sweep can wrap at the seam.</dd>
             </dl>
+            <figure class="viewport-shot" id="cylindrical-example">
+              <a href="Documentation-Cylindrical.jpg" aria-label="Open the full-size cylindrical layer example">
+                <img src="Documentation-Cylindrical.jpg" width="1440" height="960" loading="lazy" alt="The BP Editor viewport showing a stone amphitheater with concentric seating, a radial grid, and a cyan placement preview on the upper rim">
+              </a>
+              <figcaption><strong>Cylindrical amphitheater.</strong> Each seating row steps up and outward. The cyan preview marks the next block on the outer rim.</figcaption>
+            </figure>
             <p>Configure the coordinate space before placing pieces. Spline and Globe are present in development builds and remain outside the proposed initial support scope pending their own release validation.</p>
           </section>
 
