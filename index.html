@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Install BP Editor in Unity, build on a grid, and save editable construction prefabs.">
+  <title>BP Editor User Guide</title>
+  <style>
+    :root { color-scheme: light dark; font: 100%/1.6 system-ui, sans-serif; }
+    body { margin: 0; background: Canvas; color: CanvasText; }
+    main { max-width: 47rem; margin: auto; padding: 2.5rem clamp(1rem, 5vw, 3rem) 4rem; }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: -.035em; }
+    h2 { margin-top: 2.5rem; }
+    nav { padding-block: .75rem; border-block: 1px solid GrayText; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; margin: 0; padding: 0; list-style: none; }
+    a { text-underline-offset: .18em; }
+    :focus-visible { outline: 2px solid Highlight; outline-offset: .15rem; }
+    li + li { margin-top: .25rem; }
+    nav li + li { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; padding: .55rem .65rem; border-bottom: 1px solid GrayText; }
+    code { overflow-wrap: anywhere; }
+    kbd { font: inherit; font-weight: 600; }
+    dt { font-weight: 650; }
+    dd { margin: .25rem 0 1rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>BP Editor User Guide</h1>
+    <p>Build modular 3D constructions in Unity and save them as prefabs you can reopen and edit.</p>
+    <p><strong>Version status.</strong> This guide describes the development version. Asset Store availability and the final compatibility matrix are pending.</p>
+  </header>
+  <nav aria-label="On this page">
+    <ul>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#quick-start">Quick start</a></li>
+      <li><a href="#controls">Controls</a></li>
+      <li><a href="#layers">Layers</a></li>
+      <li><a href="#palettes">Palettes and fitting</a></li>
+      <li><a href="#prefabs">Save and reopen</a></li>
+      <li><a href="#support">Troubleshooting</a></li>
+    </ul>
+  </nav>
+
+  <section id="install">
+    <h2>Install</h2>
+    <p>The development target is Unity 6.3, specifically <code>6000.3.27f2</code> on Windows with Universal Render Pipeline (URP) <code>17.3.0</code> and Unity UI <code>2.0.0</code>. Built-in Render Pipeline, HDRP, older Unity versions, and other editor platforms are outside the initial validation target.</p>
+    <ol>
+      <li>Start with a Universal 3D project, or confirm an active URP asset in the project’s Graphics and Quality settings.</li>
+      <li>Check <strong>Window &gt; Package Management &gt; Package Manager</strong> for Universal RP (<code>com.unity.render-pipelines.universal</code>) and Unity UI (<code>com.unity.ugui</code>). Unity UI provides TextMesh Pro in this Unity version.</li>
+      <li>If you have a BP Editor <code>.unitypackage</code>, import it through <strong>Assets &gt; Import Package &gt; Custom Package</strong>. In the standalone development project, BP Editor is already under <code>Assets/BPEditor</code>.</li>
+      <li>Let Unity finish importing and compiling. Open <strong>Tools &gt; BPEditor &gt; Box Placement Editor</strong>.</li>
+    </ol>
+  </section>
+
+  <section id="quick-start">
+    <h2>Quick start</h2>
+    <ol>
+      <li>The native window starts with a Cartesian layer. Select <strong>Add Layer</strong> to make another, or use the gear beside the layer picker to name or configure the current one.</li>
+      <li>Open <strong>Plane Faces</strong>, select the cube, then choose a material from the material palette or leave <strong>Use shape default</strong> enabled. Use <strong>Prefabs</strong> to select a starter piece such as Block.</li>
+      <li>Click the viewport to focus it, then press <kbd>Space</kbd> to place the preview. Move with <kbd>W</kbd>, <kbd>A</kbd>, <kbd>S</kbd>, <kbd>D</kbd>, <kbd>E</kbd>, and <kbd>C</kbd> and place more cells. Use <strong>Undo</strong> and <strong>Redo</strong> to check the last edit.</li>
+      <li>Click <strong>Save</strong> and choose a filename under <code>Assets</code>. Unity creates a prefab you can drag into a scene and a companion <code>.Model.asset</code> with editable construction data.</li>
+      <li>Select the saved prefab in the Project window, then choose <strong>Edit in BP Editor</strong> in the Inspector. Make an edit and save a copy or update the source prefab.</li>
+    </ol>
+  </section>
+
+  <section id="controls">
+    <h2>Viewport controls</h2>
+    <p>Click inside the viewport before using grid shortcuts. Grid-relative movement follows the layer axes. Camera-relative movement uses the current view for the horizontal movement keys.</p>
+    <table>
+      <thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>W/A/S/D</kbd>, <kbd>E/C</kbd></td><td>Move across the grid, or move up and down.</td></tr>
+        <tr><td><kbd>M</kbd></td><td>Switch between camera-relative and grid-relative movement.</td></tr>
+        <tr><td>Right-drag, scroll</td><td>Orbit the construction and zoom.</td></tr>
+        <tr><td><kbd>Space</kbd>, <kbd>Delete</kbd> or <kbd>Backspace</kbd></td><td>Place the brush or clear cells at the cursor or selection.</td></tr>
+        <tr><td><kbd>R</kbd> or <kbd>Numpad 4</kbd>, <kbd>Numpad 6</kbd></td><td>Rotate the brush in quarter turns around Y. Numpad 6 rotates in the opposite direction.</td></tr>
+        <tr><td><kbd>Numpad 2/8</kbd>, <kbd>Numpad 1/7</kbd></td><td>Rotate in either direction around X or Z.</td></tr>
+        <tr><td><kbd>Left Shift</kbd> + move</td><td>Extend a cell selection from the current cursor position.</td></tr>
+        <tr><td><kbd>Ctrl/Cmd</kbd> + <kbd>X/C/V</kbd></td><td>Cut, copy, or paste cells. Move the clipboard preview to the destination before pasting.</td></tr>
+        <tr><td><kbd>Q</kbd>, <kbd>Esc</kbd></td><td>Pick up the brush under the cursor or clear the selection and clipboard preview.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="layers">
+    <h2>Cartesian and cylindrical layers</h2>
+    <dl>
+      <dt>Cartesian</dt>
+      <dd>A rectangular grid for walls, floors, and modular prefabs. The layer gear exposes <strong>Cell scale</strong>, <strong>Layer origin</strong>, <strong>Layer rotation</strong>, and <strong>Texture scale</strong>.</dd>
+      <dt>Cylindrical</dt>
+      <dd>A grid arranged around a vertical axis for towers, rings, and curved walls. The axes represent angle, height, and radius. Choose <strong>Cylindrical</strong> under <strong>Coordinate space</strong> on a new layer. Set the inner radius, angular segments and sweep, radial cell depth, and vertical cell height. A full 360° sweep can wrap at the seam.</dd>
+    </dl>
+    <p>Configure the coordinate space before placing pieces. Spline and Globe are present in development builds and remain outside the proposed initial support scope pending their own release validation.</p>
+  </section>
+
+  <section id="palettes">
+    <h2>Palettes, materials, and prefab fitting</h2>
+    <p>Drag a prefab asset or material asset from the Project window onto its palette. Palette edits are recorded in <code>Assets/Resources/BoxPlacementCatalog.asset</code>. Plane faces use the selected material or their shape defaults. Set <strong>Texture scale</strong> in the layer gear to adjust how textures tile on generated surfaces. Use materials whose shaders match the active render pipeline.</p>
+    <p>Add <strong>Box Placement Metadata</strong> to a prefab root when the piece needs a multi-cell footprint or authored placement bounds. Set <strong>Grid Width</strong>, <strong>Grid Height</strong>, and <strong>Grid Depth</strong> before rotating the brush. Enable <strong>Use Custom Placement Bounds</strong> to fit using a prefab-local box. <strong>Fit Box to Geometry</strong> gives you a starting box, and <strong>Fit Uniformly to Footprint</strong> lets the piece scale uniformly against the horizontal footprint and extend above the cell.</p>
+  </section>
+
+  <section id="prefabs">
+    <h2>Save and reopen a construction</h2>
+    <p><strong>Save</strong> writes the generated prefab and its companion <code>.Model.asset</code>. Keep both files and their Unity metadata in version control. Keep referenced materials and source prefabs available when moving a construction to another project. Use <strong>Load</strong> to reopen saved data in the window, or choose <strong>Edit in BP Editor</strong> from the generated prefab’s Inspector.</p>
+    <ul>
+      <li><strong>Save to Source…</strong> updates the shared prefab after confirmation. Existing instances can inherit those changes through Unity’s prefab system.</li>
+      <li><strong>Save Copy…</strong> exports the current draft as a separate construction.</li>
+      <li><strong>Cancel Edit</strong> returns to the previous workspace without writing the draft.</li>
+    </ul>
+    <p>Use standard Unity scene tools to place and transform the exported prefab. Configure prefab fitting in the <code>BoxPlacementMetadata</code> Inspector. The model serialization format and scripting extension API are still under release review.</p>
+  </section>
+
+  <section id="support">
+    <h2>Troubleshooting and support</h2>
+    <dl>
+      <dt>The Tools menu entry is missing.</dt>
+      <dd>Check the Unity Console for compilation errors and confirm that URP and Unity UI are installed. If the project already contains XenUnity6 or xenmath6, resolve duplicate assemblies before importing.</dd>
+      <dt>Materials appear pink or the viewport is blank.</dt>
+      <dd>Check the active URP asset and material shaders. If the window offers <strong>Retry viewport</strong>, use it after correcting the setup.</dd>
+      <dt>Placement shortcuts do nothing.</dt>
+      <dd>Click the BP Editor viewport to focus it and leave Play Mode before using the native editor.</dd>
+      <dt>The prefab opens in Unity but has no editable construction.</dt>
+      <dd>Check that its companion <code>.Model.asset</code> is present and referenced by the prefab’s Box Placement Prefab Model component.</dd>
+      <dt>The development Play Mode sample has no text or keyboard input.</dt>
+      <dd>In the standalone development project, import TMP Essential Resources and use legacy Input Manager support for the original sample scene. The native editor uses Unity Editor input events.</dd>
+    </dl>
+    <p>Pre-release testers can report problems through their test coordinator. Include your Unity version, render pipeline, steps, and the first relevant Console error. Customer support contact details are pending publisher approval.</p>
+  </section>
+</main>
+</body>
+</html>
