@@ -419,28 +419,28 @@
 
           <section id="prefab-deformation">
             <h3>Prefab fitting and deformation on curved layers</h3>
-            <p>Choose <strong>Fill</strong> to scale a prefab along each axis to fit its cell. On a curved layer, BP Editor also rotates the instance to follow the local direction of the curve. Each instance keeps its source mesh. Generated <strong>Plane Faces</strong> surfaces can bend at the vertex level. On a cylindrical layer, <strong>Deform generated surfaces</strong> controls that bending for the Plane Faces.</p>
+            <p>On Spline, Cylindrical, and Globe layers, fitting kinds such as <strong>Fill</strong> rebuild the placed prefab’s mesh to follow the cell’s curved spacing. BP Editor subdivides long triangle edges and maps the new vertices across the cell. Use <strong>Placement Only</strong> for an instance that keeps its original mesh. The Cylindrical layer’s <strong>Deform generated surfaces</strong> toggle controls generated Plane Faces.</p>
             <h4>Spline example</h4>
-            <p>Draw a curving path on a <a href="#spline-layer">Spline layer</a>. Lay out a deck with Plane Faces, then switch to <strong>Prefabs</strong> and choose <strong>Wall</strong> with <strong>Fill</strong>. Turn the Wall a quarter turn with <kbd>R</kbd> so its length runs along the path. Stamp one panel per cell. Each Wall is stretched across the cell and compressed to its height, forming a low parapet along the deck.</p>
+            <p>Draw a curving path on a <a href="#spline-layer">Spline layer</a>. Lay out a deck with Plane Faces, then switch to <strong>Prefabs</strong> and choose <strong>Wall</strong> with <strong>Fill</strong>. Turn the Wall a quarter turn with <kbd>R</kbd> and stamp one panel per cell. Each panel’s mesh bends along its stretch of the path.</p>
             <figure class="viewport-shot">
-              <a href="Documentation-Prefab-Fill-Spline.png" aria-label="Open the full-size Spline Fill example">
-                <img src="Documentation-Prefab-Fill-Spline.png" width="1440" height="960" loading="lazy" alt="Wall prefabs scaled into low terracotta blocks following the outer edge of a curved slate deck.">
+              <a href="Documentation-Prefab-Deformed-Spline.png" aria-label="Open the full-size Spline deformation example">
+                <img src="Documentation-Prefab-Deformed-Spline.png" width="1440" height="960" loading="lazy" alt="Terracotta Wall prefabs bent into a continuous low parapet along a curving slate deck.">
               </a>
-              <figcaption>Fill scales each Wall to its Spline cell. The slate deck is made from generated Plane Faces.</figcaption>
+              <figcaption>Fill bends each Wall along the spline. The slate deck is made from generated Plane Faces.</figcaption>
             </figure>
             <h4>Cylindrical example</h4>
-            <p>Set a Cylindrical layer to a 360° sweep with 24 angular segments. Enable <strong>Deform generated surfaces</strong> and stamp Plane Faces around the ring. Place Wall prefabs one cell above the ring using <strong>Fill</strong>, leaving a few cells open for an entrance. Each panel scales to the cell’s tangential width, height, and radial depth, then turns to follow the ring.</p>
+            <p>Set a Cylindrical layer to a 360° sweep with 24 angular segments. Enable <strong>Deform generated surfaces</strong> and stamp Plane Faces around the ring. Place Wall prefabs one cell above the ring using <strong>Fill</strong>, leaving a few cells open for an entrance. Each fitted Wall becomes a curved segment, with a shorter inner edge and a longer outer edge.</p>
             <figure class="viewport-shot">
-              <a href="Documentation-Prefab-Fill-Cylindrical.png" aria-label="Open the full-size cylindrical Fill example">
-                <img src="Documentation-Prefab-Fill-Cylindrical.png" width="1440" height="960" loading="lazy" alt="Wall prefabs scaled into broad, low blocks and arranged around a smooth stone ring with an entrance gap.">
+              <a href="Documentation-Prefab-Deformed-Cylindrical.png" aria-label="Open the full-size cylindrical deformation example">
+                <img src="Documentation-Prefab-Deformed-Cylindrical.png" width="1440" height="960" loading="lazy" alt="Terracotta Wall prefabs deformed into a continuous circular band on a stone ring with an entrance gap.">
               </a>
-              <figcaption>Fill stretches each Wall across its cell and shortens it to the cell height. The visible seams follow the separate fitted blocks.</figcaption>
+              <figcaption>The Walls bend to match the inner and outer edges of the ring.</figcaption>
             </figure>
             <h4>Read/Write and colliders</h4>
-            <p>Vertex deformation requires a readable source mesh. To enable access for an imported model, select the underlying model asset, such as the FBX, in the Project window. In the Inspector, open <strong>Model</strong>, enable <strong>Read/Write</strong> under <strong>Meshes</strong>, and click <strong>Apply</strong>. Prefab placement fits the existing mesh by transform.</p>
+            <p>Deformation requires <strong>Read/Write</strong> on the source render meshes and any meshes assigned to Mesh Colliders. Select the underlying model asset, such as the FBX, in the Project window. In the Inspector, open <strong>Model</strong>, enable <strong>Read/Write</strong> under <strong>Meshes</strong>, and click <strong>Apply</strong>. Use a static triangle mesh for deformation and <strong>Placement Only</strong> for skinned meshes.</p>
             <ul>
-              <li><strong>Placed prefabs.</strong> Export keeps their authored colliders, including each Mesh Collider’s assigned mesh. The colliders follow the instance transform. Non-uniform fits can shear a rotated child and make a primitive collider diverge from the visible geometry. Use <strong>Uniform Fill</strong> or <strong>Placement Only</strong> with rigid fitting when you need to preserve proportions, then inspect the exported prefab’s collision shape.</li>
-              <li><strong>Imported collision meshes.</strong> Enable <strong>Read/Write</strong> on the mesh assigned to a Mesh Collider if its fitted transform is sheared, it is convex with negative scale, or it uses non-default cooking options. See <a href="https://docs.unity3d.com/6000.3/Documentation/Manual/prepare-mesh-for-mesh-collider.html">Unity’s Mesh Collider requirements</a>.</li>
+              <li><strong>Mesh Colliders.</strong> BP Editor deforms the mesh assigned to each Mesh Collider and bakes the result on export. A collider and renderer that share a mesh on the same object keep sharing the deformed copy. A dedicated collision mesh bends separately. Unity uses the collider’s existing convex and cooking settings.</li>
+              <li><strong>Primitive colliders.</strong> Box, sphere, and capsule colliders stay attached to the instance and follow its fitted transform. They approximate the curved surface. Author a Mesh Collider on the source prefab when the collision surface needs to follow the curve.</li>
               <li><strong>Generated Plane Faces.</strong> On the Spline and Cylindrical layers shown here, BP Editor adds Mesh Colliders for the generated surfaces on export. These use the same bent mesh as the visible surface.</li>
             </ul>
           </section>
