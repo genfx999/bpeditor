@@ -88,6 +88,31 @@
     .guide-content li + li { margin-top: .5rem; }
     .guide-content ol li::marker { color: var(--accent); font-weight: 700; }
     .guide-content section > :last-child { margin-bottom: 0; }
+    .guide-content .primitive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 6.5rem), 1fr));
+      gap: .5rem;
+      padding: 0;
+      list-style: none;
+    }
+    .primitive-grid li {
+      display: grid;
+      justify-items: center;
+      align-content: start;
+      min-width: 0;
+      padding: 0 .35rem .55rem;
+      border: 1px solid var(--line);
+      border-radius: .5rem;
+      background: var(--panel);
+      text-align: center;
+    }
+    .guide-content .primitive-grid li + li { margin-top: 0; }
+    .primitive-preview {
+      width: min(100%, 5.5rem);
+      aspect-ratio: 1;
+      background: url("Documentation-Plane-Face-Primitives.png") var(--x) var(--y) / 600% 500% no-repeat;
+    }
+    .primitive-grid code { font-size: .8rem; overflow-wrap: anywhere; }
     table { width: 100%; margin-block: 1.1rem; border-collapse: collapse; }
     th, td { text-align: left; vertical-align: top; padding: .63rem .72rem; border: 1px solid var(--line); }
     th { background: var(--raised); }
@@ -195,6 +220,7 @@
             <li><a href="#globe-layer">Globe layer</a></li>
             <li><a href="#spline-layer">Spline layer</a></li>
             <li><a href="#palettes">Palettes and fitting</a></li>
+            <li><a href="#plane-face-primitives">Plane Face primitives</a></li>
             <li><a href="#mesh-optimization">Mesh optimization</a></li>
             <li><a href="#prefab-placement">Place prefabs</a></li>
             <li><a href="#prefabs">Save and reopen</a></li>
@@ -287,6 +313,56 @@
             <h3>Palettes, materials, and prefab fitting</h3>
             <p>Drag a prefab asset or material asset from the Project window onto its palette. Palette edits are recorded in <code>Assets/Resources/BoxPlacementCatalog.asset</code>. Plane faces use the selected material or their shape defaults. Set <strong>Texture scale</strong> in the layer gear to adjust how textures tile on generated surfaces. Use materials whose shaders match the active render pipeline.</p>
             <p>Add <strong>Box Placement Metadata</strong> to a prefab root when the piece needs a multi-cell footprint or authored placement bounds. Set <strong>Grid Width</strong>, <strong>Grid Height</strong>, and <strong>Grid Depth</strong> before rotating the brush. Enable <strong>Use Custom Placement Bounds</strong> to fit using a prefab-local box. <strong>Fit Box to Geometry</strong> gives you a starting box, and <strong>Fit Uniformly to Footprint</strong> lets the piece scale uniformly against the horizontal footprint and extend above the cell.</p>
+          </section>
+
+          <section id="plane-face-primitives">
+            <h3>Plane Face primitives</h3>
+            <p>Use the <strong>Plane Faces</strong> tab to build with the 29 included primitives. The previews and names below match the editor palette. Select a shape, click the viewport, then press <kbd>Space</kbd> to place it. Press <kbd>R</kbd> to turn the brush before placing it, or use the numpad <a href="#controls">rotation controls</a> to tilt it.</p>
+            <p>Build walls and steps with <code>cube</code> and <code>halfblock</code>, use wedges for slopes, and use the corner variants where the shape needs to turn. Keep adjoining primitives on the same layer when you want their shared faces to participate in <a href="#mesh-optimization">mesh optimization</a>.</p>
+            <h4>Blocks and rounded corners</h4>
+            <ul class="primitive-grid" role="list">
+              <li><span class="primitive-preview" style="--x:0%;--y:0%" aria-hidden="true"></span><code>cube</code></li>
+              <li><span class="primitive-preview" style="--x:20%;--y:0%" aria-hidden="true"></span><code>halfblock</code></li>
+              <li><span class="primitive-preview" style="--x:40%;--y:0%" aria-hidden="true"></span><code>qtrblock</code></li>
+              <li><span class="primitive-preview" style="--x:60%;--y:0%" aria-hidden="true"></span><code>rndcorner</code></li>
+              <li><span class="primitive-preview" style="--x:80%;--y:0%" aria-hidden="true"></span><code>halfrndcorner</code></li>
+              <li><span class="primitive-preview" style="--x:100%;--y:0%" aria-hidden="true"></span><code>fullrndcorner</code></li>
+            </ul>
+            <h4>Wedges and ramps</h4>
+            <ul class="primitive-grid" role="list">
+              <li><span class="primitive-preview" style="--x:0%;--y:25%" aria-hidden="true"></span><code>wedge</code></li>
+              <li><span class="primitive-preview" style="--x:20%;--y:25%" aria-hidden="true"></span><code>sm-wedge</code></li>
+              <li><span class="primitive-preview" style="--x:40%;--y:25%" aria-hidden="true"></span><code>floorwedge</code></li>
+              <li><span class="primitive-preview" style="--x:60%;--y:25%" aria-hidden="true"></span><code>floorwedgetall</code></li>
+              <li><span class="primitive-preview" style="--x:80%;--y:25%" aria-hidden="true"></span><code>2rampbottom</code></li>
+              <li><span class="primitive-preview" style="--x:100%;--y:25%" aria-hidden="true"></span><code>2ramptop</code></li>
+              <li><span class="primitive-preview" style="--x:0%;--y:50%" aria-hidden="true"></span><code>halframp-corner</code></li>
+              <li><span class="primitive-preview" style="--x:20%;--y:50%" aria-hidden="true"></span><code>halframprndcorner</code></li>
+              <li><span class="primitive-preview" style="--x:40%;--y:50%" aria-hidden="true"></span><code>fullramp-corner</code></li>
+              <li><span class="primitive-preview" style="--x:60%;--y:50%" aria-hidden="true"></span><code>fullramprndcorner</code></li>
+            </ul>
+            <h4>Arches</h4>
+            <ul class="primitive-grid" role="list">
+              <li><span class="primitive-preview" style="--x:80%;--y:50%" aria-hidden="true"></span><code>arch</code></li>
+              <li><span class="primitive-preview" style="--x:100%;--y:50%" aria-hidden="true"></span><code>arch-corner</code></li>
+              <li><span class="primitive-preview" style="--x:0%;--y:75%" aria-hidden="true"></span><code>arch-rndcorner</code></li>
+            </ul>
+            <h4>Columns and pipes</h4>
+            <ul class="primitive-grid" role="list">
+              <li><span class="primitive-preview" style="--x:20%;--y:75%" aria-hidden="true"></span><code>column</code></li>
+              <li><span class="primitive-preview" style="--x:40%;--y:75%" aria-hidden="true"></span><code>pipe</code></li>
+              <li><span class="primitive-preview" style="--x:60%;--y:75%" aria-hidden="true"></span><code>qtrpipe</code></li>
+              <li><span class="primitive-preview" style="--x:80%;--y:75%" aria-hidden="true"></span><code>xpipe</code></li>
+            </ul>
+            <h4>Spikes, diamond corners, and decals</h4>
+            <ul class="primitive-grid" role="list">
+              <li><span class="primitive-preview" style="--x:100%;--y:75%" aria-hidden="true"></span><code>full-spike</code></li>
+              <li><span class="primitive-preview" style="--x:0%;--y:100%" aria-hidden="true"></span><code>rnd-spike</code></li>
+              <li><span class="primitive-preview" style="--x:20%;--y:100%" aria-hidden="true"></span><code>diamond-spike</code></li>
+              <li><span class="primitive-preview" style="--x:40%;--y:100%" aria-hidden="true"></span><code>diamond-corner</code></li>
+              <li><span class="primitive-preview" style="--x:60%;--y:100%" aria-hidden="true"></span><code>diamond-rndcorner</code></li>
+              <li><span class="primitive-preview" style="--x:80%;--y:100%" aria-hidden="true"></span><code>decal</code></li>
+            </ul>
           </section>
 
           <section id="mesh-optimization">
