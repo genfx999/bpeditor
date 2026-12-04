@@ -313,6 +313,13 @@
             <h4>When flat surfaces merge</h4>
             <p>Triangles on the same plane can merge within a generated mesh section when they share a material. Two opaque cubes with different materials still lose their hidden faces, and their exposed material boundary stays. In the same Cartesian example that leaves 20 triangles. Matching boundary faces can be removed across mesh sections, with flat surfaces merged within each section.</p>
             <p>Globe and Spline use shared-face removal with their own curved-surface triangulation. On a cylindrical layer with <strong>Deform generated surfaces</strong> disabled, each plane-face primitive is built separately.</p>
+            <h4 id="castle-wireframe">Castle wireframe</h4>
+            <figure class="viewport-shot">
+              <a href="Documentation-Castle-Wireframe.png" aria-label="Open the full-size castle mesh wireframe">
+                <img src="Documentation-Castle-Wireframe.png" width="2160" height="1440" loading="lazy" alt="Wireframe of the exported castle, with broad triangles across flat walls and paving and narrower triangles around the round tower.">
+              </a>
+              <figcaption>Visible triangle edges from the exported Courtyard mesh. Long, flat spans can share a few large triangles, while the round tower and crenelations need more edges to describe their shape.</figcaption>
+            </figure>
           </section>
 
           <section id="prefab-placement">
@@ -320,14 +327,14 @@
             <p>Use the <strong>Prefabs</strong> tab to place Unity prefab assets, including constructions you’ve saved with BP Editor. For example, you can build a courtyard once and place copies of its prefab in a larger level.</p>
             <ol>
               <li>Choose a prefab from the palette, or drag a prefab asset from the Unity Project window onto the palette or viewport.</li>
-              <li>Click the BP Editor viewport, move the cursor to the target cell, and press <kbd>Space</kbd> to stamp the prefab. Move to another cell to place another instance.</li>
+              <li>Choose <strong>Fill</strong> in the placement dropdown to fit the prefab to a cell. Click the viewport, move the cursor to the target cell, and press <kbd>Space</kbd> to stamp it. Repeat at another cell to place another instance.</li>
               <li>To reuse your own construction, save it first and select the generated <code>.prefab</code> in a different construction. Keep the companion <code>.Model.asset</code> with it so you can reopen the source later.</li>
             </ol>
             <figure class="viewport-shot">
               <a href="Documentation-Prefab-Placement.jpg" aria-label="Open the full-size prefab placement example">
-                <img src="Documentation-Prefab-Placement.jpg" width="1440" height="960" loading="lazy" alt="BP Editor viewport showing a saved stone courtyard and several starter Block prefab placements on the same grid.">
+                <img src="Documentation-Prefab-Placement.jpg" width="1440" height="960" loading="lazy" alt="Three small instances of the same stone castle prefab stamped into separate cells in the BP Editor viewport.">
               </a>
-              <figcaption>The BP Editor viewport shows a saved Courtyard prefab next to placements of the starter Block prefab. Each was stamped into the same construction.</figcaption>
+              <figcaption>Three instances of the same saved Courtyard prefab. Each was stamped with Fill to fit its cell. The blue outline shows the cell under the cursor.</figcaption>
             </figure>
             <h4>Prefab dependency cycles</h4>
             <p>BP Editor blocks a placement that would make a prefab depend on itself, whether directly or through other prefabs. If a Gate uses a Courtyard, for example, placing that Gate back inside the Courtyard would create a cycle. BP Editor checks both stamping and pasting while editing a saved prefab, and checks again when you save to the chosen path.</p>
