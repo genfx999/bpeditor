@@ -427,21 +427,29 @@
               <li>Choose a static triangle mesh prefab from the <strong>Prefabs</strong> tab on a curved layer. Select <strong>Fill</strong> in the placement dropdown, check the bent preview, and press <kbd>Space</kbd> to stamp it. Use <strong>Placement Only</strong> for skinned meshes.</li>
               <li>Save the construction to bake the deformed render and collision meshes into its companion <code>.Model.asset</code>. Keep that asset with the exported prefab. The source model stays intact, and edits to a Spline path rebuild its fitted geometry.</li>
             </ol>
-            <h4>Spline example</h4>
-            <p>Draw a curving path on a <a href="#spline-layer">Spline layer</a>. Lay out a deck with Plane Faces, then switch to <strong>Prefabs</strong> and choose <strong>Wall</strong> with <strong>Fill</strong>. Turn the Wall a quarter turn with <kbd>R</kbd> and stamp one panel per cell. Each panel’s mesh bends along its stretch of the path.</p>
+            <h4>The source doorway</h4>
+            <p>The <strong>Arch Doorway</strong> prefab pairs two mirrored <code>arch</code> primitives above limestone piers. It uses the castle sample’s limestone, slate, and terracotta materials. The coping and the narrow bands around the opening make it easy to see where the mesh bends.</p>
             <figure class="viewport-shot">
-              <a href="Documentation-Prefab-Deformed-Spline.png" aria-label="Open the full-size Spline deformation example">
-                <img src="Documentation-Prefab-Deformed-Spline.png" width="1440" height="960" loading="lazy" alt="Terracotta Wall prefabs bent into a continuous low parapet along a curving slate deck.">
+              <a href="Documentation-Arch-Doorway.png" aria-label="Open the full-size source doorway capture">
+                <img src="Documentation-Arch-Doorway.png" width="1440" height="960" loading="lazy" alt="The straight source doorway made of limestone blocks with slate footings, terracotta coping, and a terracotta keystone.">
               </a>
-              <figcaption>Fill bends each Wall along the spline. The slate deck is made from generated Plane Faces.</figcaption>
+              <figcaption>The original Arch Doorway construction on a Cartesian grid, before placement on a curved layer.</figcaption>
             </figure>
-            <h4>Cylindrical example</h4>
-            <p>Set a Cylindrical layer to a 360° sweep with 24 angular segments. Enable <strong>Deform generated surfaces</strong> for the Plane Faces and stamp them around the ring to form the base. Place Wall prefabs one cell above the ring using <strong>Fill</strong>, leaving a few cells open for an entrance. Each fitted Wall becomes a curved segment, with a shorter inner edge and a longer outer edge.</p>
+            <h4>Spline arcade</h4>
+            <p>Draw a curving <a href="#spline-layer">Spline</a> path and set it to six longitudinal cells. Choose <strong>Arch Doorway</strong> with <strong>Fill</strong>, then turn it a quarter turn with <kbd>R</kbd> so the doorway’s width runs along the spline. Stamp one doorway per cell. The trim and coping follow the bend across each opening. The slate paving sits on a separate Spline layer with the same path.</p>
             <figure class="viewport-shot">
-              <a href="Documentation-Prefab-Deformed-Cylindrical.png" aria-label="Open the full-size cylindrical deformation example">
-                <img src="Documentation-Prefab-Deformed-Cylindrical.png" width="1440" height="960" loading="lazy" alt="Terracotta Wall prefabs deformed into a continuous circular band on a stone ring with an entrance gap.">
+              <a href="Documentation-Arch-Deformation-Spline.png" aria-label="Open the full-size Spline arcade capture">
+                <img src="Documentation-Arch-Deformation-Spline.png" width="1440" height="960" loading="lazy" alt="Six limestone arch doorways joined into a curved arcade, with terracotta coping following the Spline path.">
               </a>
-              <figcaption>The Walls bend to match the inner and outer edges of the ring.</figcaption>
+              <figcaption>Six instances of the same doorway bend along the spline, carrying the terracotta coping through the curve.</figcaption>
+            </figure>
+            <h4>Cylindrical arcade</h4>
+            <p>Set a Cylindrical layer to a 360° sweep with 12 angular segments. Stamp the same doorway with <strong>Fill</strong> into nine cells of one radial row, leaving three open for the entrance. Each doorway forms a curved segment. The inside of the coping follows a shorter arc than the outside, and each opening stays clear. The slate base is generated from Plane Faces on a separate Cylindrical layer.</p>
+            <figure class="viewport-shot">
+              <a href="Documentation-Arch-Deformation-Cylindrical.png" aria-label="Open the full-size cylindrical arcade capture">
+                <img src="Documentation-Arch-Deformation-Cylindrical.png" width="1440" height="960" loading="lazy" alt="A curved ring of textured limestone doorway prefabs with open arches and terracotta coping bending around a slate base.">
+              </a>
+              <figcaption>At the entrance, the exposed end shows the doorway’s depth. The stone and terracotta follow the ring on both faces.</figcaption>
             </figure>
             <h4>Colliders on deformed prefabs</h4>
             <ul>
