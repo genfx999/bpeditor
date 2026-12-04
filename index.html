@@ -175,7 +175,7 @@
         <p class="store-status">Unity Asset Store release in preparation</p>
       </div>
       <figure class="viewport-shot hero-shot">
-        <img src="Documentation-Courtyard-Parapets.jpg" width="1200" height="800" fetchpriority="high" alt="A limestone courtyard in the BP Editor viewport with crenellations flush with the outer edges of the walls and gate">
+        <img src="Documentation-Courtyard-Parapets.png" width="1200" height="800" fetchpriority="high" alt="A limestone courtyard in the BP Editor viewport with crenellations flush with the outer edges of the walls and gate">
         <figcaption>Built in BP Editor. A half-size grid layer lines the outer wall and gate edges with crenellations.</figcaption>
       </figure>
     </div>
@@ -223,6 +223,7 @@
             <li><a href="#plane-face-primitives">Plane Face primitives</a></li>
             <li><a href="#mesh-optimization">Mesh optimization</a></li>
             <li><a href="#prefab-placement">Place prefabs</a></li>
+            <li><a href="#prefab-deformation">Prefab fitting and deformation</a></li>
             <li><a href="#prefabs">Save and reopen</a></li>
             <li><a href="#support">Troubleshooting</a></li>
           </ul>
@@ -279,8 +280,8 @@
               <dd>A grid arranged around a vertical axis for towers, rings, and curved walls. The axes represent angle, height, and radius. Choose <strong>Cylindrical</strong> under <strong>Coordinate space</strong> on a new layer. Set the inner radius, angular segments and sweep, radial cell depth, and vertical cell height. A full 360° sweep can wrap at the seam.</dd>
             </dl>
             <figure class="viewport-shot" id="cylindrical-example">
-              <a href="Documentation-Cylindrical.jpg" aria-label="Open the full-size cylindrical layer example">
-                <img src="Documentation-Cylindrical.jpg" width="1440" height="960" loading="lazy" alt="The BP Editor viewport showing a stone amphitheater with concentric seating, a radial grid, and a cyan placement preview on the upper rim">
+              <a href="Documentation-Cylindrical.png" aria-label="Open the full-size cylindrical layer example">
+                <img src="Documentation-Cylindrical.png" width="1440" height="960" loading="lazy" alt="The BP Editor viewport showing a stone amphitheater with concentric seating, a radial grid, and a cyan placement preview on the upper rim">
               </a>
               <figcaption><strong>Cylindrical amphitheater.</strong> Each seating row steps up and outward. The cyan preview marks the next block on the outer rim.</figcaption>
             </figure>
@@ -291,8 +292,8 @@
             <h3>Globe layer</h3>
             <p>Choose <strong>Globe</strong> under <strong>Coordinate space</strong>. Set the <strong>Inner radius</strong> and the number of longitude, latitude, and radial cells. Move around the sphere by longitude and latitude, then move outward through radial cells to build raised features. Plane faces can cover the poles. Place prefabs between the first and last latitude rows.</p>
             <figure class="viewport-shot" id="globe-example">
-              <a href="Documentation-Globe.jpg" aria-label="Open the full-size Globe layer example">
-                <img src="Documentation-Globe.jpg" width="1440" height="960" loading="lazy" alt="A textured globe with slate oceans, limestone land, and a cyan placement preview">
+              <a href="Documentation-Globe.png" aria-label="Open the full-size Globe layer example">
+                <img src="Documentation-Globe.png" width="1440" height="960" loading="lazy" alt="A textured globe with slate oceans, limestone land, and a cyan placement preview">
               </a>
               <figcaption><strong>Relief globe.</strong> A 24-by-14 longitude and latitude grid forms the slate sphere. Limestone fills the next radial row to form raised land, and the cyan preview extends the terracotta band.</figcaption>
             </figure>
@@ -302,8 +303,8 @@
             <h3>Spline layer</h3>
             <p>Choose <strong>Spline</strong> under <strong>Coordinate space</strong>. Set <strong>Cell width (X)</strong>, <strong>Cell height (Y)</strong>, and <strong>Longitudinal cells</strong>. Use <strong>Edit Spline</strong> to shape the path with knots and tangent handles. Leave spline editing to place pieces along the path, across it, or above it.</p>
             <figure class="viewport-shot" id="spline-example">
-              <a href="Documentation-Spline.jpg" aria-label="Open the full-size Spline layer example">
-                <img src="Documentation-Spline.jpg" width="1440" height="960" loading="lazy" alt="A curving slate walkway with limestone walls and a cyan placement preview at the unfinished edge">
+              <a href="Documentation-Spline.png" aria-label="Open the full-size Spline layer example">
+                <img src="Documentation-Spline.png" width="1440" height="960" loading="lazy" alt="A curving slate walkway with limestone walls and a cyan placement preview at the unfinished edge">
               </a>
               <figcaption><strong>Curving promenade.</strong> A four-knot path carries the slate deck and limestone walls along a rising curve. The cyan preview marks the next wall segment.</figcaption>
             </figure>
@@ -407,13 +408,41 @@
               <li>To reuse your own construction, save it first and select the generated <code>.prefab</code> in a different construction. Keep the companion <code>.Model.asset</code> with it so you can reopen the source later.</li>
             </ol>
             <figure class="viewport-shot">
-              <a href="Documentation-Prefab-Placement.jpg" aria-label="Open the full-size prefab placement example">
-                <img src="Documentation-Prefab-Placement.jpg" width="1440" height="960" loading="lazy" alt="Three small instances of the same stone castle prefab stamped into separate cells in the BP Editor viewport.">
+              <a href="Documentation-Prefab-Placement.png" aria-label="Open the full-size prefab placement example">
+                <img src="Documentation-Prefab-Placement.png" width="1440" height="960" loading="lazy" alt="Three small instances of the same stone castle prefab stamped into separate cells in the BP Editor viewport.">
               </a>
               <figcaption>Three instances of the same saved Courtyard prefab. Each was stamped with Fill to fit its cell. The blue outline shows the cell under the cursor.</figcaption>
             </figure>
             <h4>Prefab dependency cycles</h4>
             <p>BP Editor blocks a placement that would make a prefab depend on itself, whether directly or through other prefabs. If a Gate uses a Courtyard, for example, placing that Gate back inside the Courtyard would create a cycle. BP Editor checks both stamping and pasting while editing a saved prefab, and checks again when you save to the chosen path.</p>
+          </section>
+
+          <section id="prefab-deformation">
+            <h3>Prefab fitting and deformation on curved layers</h3>
+            <p>BP Editor fits a prefab to a curved layer by moving, rotating, and, depending on the placement kind, scaling each instance. The instance keeps its source mesh. Generated <strong>Plane Faces</strong> surfaces can bend at the vertex level. On a cylindrical layer, <strong>Deform generated surfaces</strong> controls that bending for the Plane Faces.</p>
+            <h4>Spline example</h4>
+            <p>Draw a curving path on a <a href="#spline-layer">Spline layer</a>. Lay out a deck with Plane Faces, then switch to <strong>Prefabs</strong> and choose <strong>Wall</strong> with <strong>Placement Only</strong>. Turn the Wall a quarter turn with <kbd>R</kbd> so its length runs along the path. Stamp one panel per cell. Each wall follows the local direction of the spline, and the generated deck curves between the panels.</p>
+            <figure class="viewport-shot">
+              <a href="Documentation-Prefab-Fit-Spline.png" aria-label="Open the full-size Spline prefab fitting example">
+                <img src="Documentation-Prefab-Fit-Spline.png" width="1440" height="960" loading="lazy" alt="Separate flat terracotta Wall prefab panels following the outer edge of a curved slate deck.">
+              </a>
+              <figcaption>Each Wall is a separate prefab instance. The slate deck is built from generated Plane Faces.</figcaption>
+            </figure>
+            <h4>Cylindrical example</h4>
+            <p>Set a Cylindrical layer to a 360° sweep with 24 angular segments. Enable <strong>Deform generated surfaces</strong> and stamp Plane Faces around the ring. Place Wall prefabs one cell above the ring using <strong>Placement Only</strong>, leaving a few cells open for an entrance. Each panel turns to sit tangent to the ring at its cell.</p>
+            <figure class="viewport-shot">
+              <a href="Documentation-Prefab-Fit-Cylindrical.png" aria-label="Open the full-size cylindrical prefab fitting example">
+                <img src="Documentation-Prefab-Fit-Cylindrical.png" width="1440" height="960" loading="lazy" alt="A smooth stone ring supporting individual flat Wall prefab panels with a gap at the entrance.">
+              </a>
+              <figcaption>The stone base bends around the ring. Each Wall keeps its panel shape and turns with its cell.</figcaption>
+            </figure>
+            <h4>Read/Write and colliders</h4>
+            <p>Vertex deformation requires a readable source mesh. To enable access for an imported model, select the underlying model asset, such as the FBX, in the Project window. In the Inspector, open <strong>Model</strong>, enable <strong>Read/Write</strong> under <strong>Meshes</strong>, and click <strong>Apply</strong>. Prefab placement fits the existing mesh by transform.</p>
+            <ul>
+              <li><strong>Placed prefabs.</strong> Export keeps their authored colliders, including each Mesh Collider’s assigned mesh. The colliders follow the instance transform. Non-uniform fits can shear a rotated child and make a primitive collider diverge from the visible geometry. Use <strong>Uniform Fill</strong> or <strong>Placement Only</strong> with rigid fitting when you need to preserve proportions, then inspect the exported prefab’s collision shape.</li>
+              <li><strong>Imported collision meshes.</strong> Enable <strong>Read/Write</strong> on the mesh assigned to a Mesh Collider if its fitted transform is sheared, it is convex with negative scale, or it uses non-default cooking options. See <a href="https://docs.unity3d.com/6000.3/Documentation/Manual/prepare-mesh-for-mesh-collider.html">Unity’s Mesh Collider requirements</a>.</li>
+              <li><strong>Generated Plane Faces.</strong> On the Spline and Cylindrical layers shown here, BP Editor adds Mesh Colliders for the generated surfaces on export. These use the same bent mesh as the visible surface.</li>
+            </ul>
           </section>
 
           <section id="prefabs">
