@@ -192,6 +192,8 @@
             <li><a href="#quick-start">Quick start</a></li>
             <li><a href="#controls">Controls</a></li>
             <li><a href="#layers">Layers</a></li>
+            <li><a href="#globe-layer">Globe layer</a></li>
+            <li><a href="#spline-layer">Spline layer</a></li>
             <li><a href="#palettes">Palettes and fitting</a></li>
             <li><a href="#prefabs">Save and reopen</a></li>
             <li><a href="#support">Troubleshooting</a></li>
@@ -254,7 +256,29 @@
               </a>
               <figcaption><strong>Cylindrical amphitheater.</strong> Each seating row steps up and outward. The cyan preview marks the next block on the outer rim.</figcaption>
             </figure>
-            <p>Configure the coordinate space before placing pieces. Spline and Globe are present in development builds and remain outside the proposed initial support scope pending their own release validation.</p>
+            <p>Configure the coordinate space before placing pieces. The following Globe and Spline examples use development features whose release validation is pending.</p>
+          </section>
+
+          <section id="globe-layer">
+            <h3>Globe layer</h3>
+            <p>Choose <strong>Globe</strong> under <strong>Coordinate space</strong>. Set the <strong>Inner radius</strong> and the number of longitude, latitude, and radial cells. Move around the sphere by longitude and latitude, then move outward through radial cells to build raised features. Plane faces can cover the poles. Place prefabs between the first and last latitude rows.</p>
+            <figure class="viewport-shot" id="globe-example">
+              <a href="Documentation-Globe.jpg" aria-label="Open the full-size Globe layer example">
+                <img src="Documentation-Globe.jpg" width="1440" height="960" loading="lazy" alt="A textured globe with slate oceans, limestone land, and a cyan placement preview">
+              </a>
+              <figcaption><strong>Relief globe.</strong> A 24-by-14 longitude and latitude grid forms the slate sphere. Limestone fills the next radial row to form raised land, and the cyan preview extends the terracotta band.</figcaption>
+            </figure>
+          </section>
+
+          <section id="spline-layer">
+            <h3>Spline layer</h3>
+            <p>Choose <strong>Spline</strong> under <strong>Coordinate space</strong>. Set <strong>Cell width (X)</strong>, <strong>Cell height (Y)</strong>, and <strong>Longitudinal cells</strong>. Use <strong>Edit Spline</strong> to shape the path with knots and tangent handles. Leave spline editing to place pieces along the path, across it, or above it.</p>
+            <figure class="viewport-shot" id="spline-example">
+              <a href="Documentation-Spline.jpg" aria-label="Open the full-size Spline layer example">
+                <img src="Documentation-Spline.jpg" width="1440" height="960" loading="lazy" alt="A curving slate walkway with limestone walls and a cyan placement preview at the unfinished edge">
+              </a>
+              <figcaption><strong>Curving promenade.</strong> A four-knot path carries the slate deck and limestone walls along a rising curve. The cyan preview marks the next wall segment.</figcaption>
+            </figure>
           </section>
 
           <section id="palettes">
