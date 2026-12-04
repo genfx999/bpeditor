@@ -195,6 +195,7 @@
             <li><a href="#globe-layer">Globe layer</a></li>
             <li><a href="#spline-layer">Spline layer</a></li>
             <li><a href="#palettes">Palettes and fitting</a></li>
+            <li><a href="#mesh-optimization">Mesh optimization</a></li>
             <li><a href="#prefabs">Save and reopen</a></li>
             <li><a href="#support">Troubleshooting</a></li>
           </ul>
@@ -285,6 +286,32 @@
             <h3>Palettes, materials, and prefab fitting</h3>
             <p>Drag a prefab asset or material asset from the Project window onto its palette. Palette edits are recorded in <code>Assets/Resources/BoxPlacementCatalog.asset</code>. Plane faces use the selected material or their shape defaults. Set <strong>Texture scale</strong> in the layer gear to adjust how textures tile on generated surfaces. Use materials whose shaders match the active render pipeline.</p>
             <p>Add <strong>Box Placement Metadata</strong> to a prefab root when the piece needs a multi-cell footprint or authored placement bounds. Set <strong>Grid Width</strong>, <strong>Grid Height</strong>, and <strong>Grid Depth</strong> before rotating the brush. Enable <strong>Use Custom Placement Bounds</strong> to fit using a prefab-local box. <strong>Fit Box to Geometry</strong> gives you a starting box, and <strong>Fit Uniformly to Footprint</strong> lets the piece scale uniformly against the horizontal footprint and extend above the cell.</p>
+          </section>
+
+          <section id="mesh-optimization">
+            <h3>Mesh optimization</h3>
+            <p>Only <strong>Plane Faces primitives in the same layer</strong> participate together. BP Editor first removes obscured triangles at shared grid-cell boundaries. It then combines eligible flat surfaces so the exported mesh can represent them with fewer triangles.</p>
+            <figure class="viewport-shot">
+              <a href="Documentation-Triangle-Optimization.png" aria-label="Open the full-size triangle optimization diagram">
+                <img src="Documentation-Triangle-Optimization.png" width="1200" height="430" loading="lazy" alt="Two cube meshes start at 24 triangles. Removing the two hidden faces leaves 20. Merging flat surfaces of the same material leaves 12.">
+              </a>
+              <figcaption>Measured in BP Editor with two opaque cubes in one Cartesian layer and mesh section. The highlighted end face is one of the two faces that disappear at the joint.</figcaption>
+            </figure>
+            <h4>When shared faces are removed</h4>
+            <ul>
+              <li><strong>Shared grid boundary.</strong> Neighboring primitives must cover the same part of the boundary. The covered triangles are removed from both sides, and any exposed portion stays.</li>
+              <li><strong>Matching transparency.</strong> Both materials must be classified as opaque or both as transparent. An opaque-to-transparent joint keeps both faces.</li>
+              <li><strong>Same layer and path.</strong> A primitive on another layer, a primitive on another Spline path, or a placed prefab keeps its own geometry. Each side of the join is built independently.</li>
+            </ul>
+            <figure class="viewport-shot">
+              <a href="Documentation-Partial-Occlusion.png" aria-label="Open the full-size partial face coverage diagram">
+                <img src="Documentation-Partial-Occlusion.png" width="1200" height="430" loading="lazy" alt="A full cube face meets the lower half of a neighboring half-block. The overlapping lower half is removed and the upper half stays visible.">
+              </a>
+              <figcaption>View across the joint between a cube and a lower half-block. The upper half of the cube face remains visible.</figcaption>
+            </figure>
+            <h4>When flat surfaces merge</h4>
+            <p>Triangles on the same plane can merge within a generated mesh section when they share a material. Two opaque cubes with different materials still lose their hidden faces, and their exposed material boundary stays. In the same Cartesian example that leaves 20 triangles. Matching boundary faces can be removed across mesh sections, with flat surfaces merged within each section.</p>
+            <p>Globe and Spline use shared-face removal with their own curved-surface triangulation. On a cylindrical layer with <strong>Deform generated surfaces</strong> disabled, each plane-face primitive is built separately.</p>
           </section>
 
           <section id="prefabs">
